@@ -1,0 +1,160 @@
+﻿@{
+    ViewData["Title"] = "Employee_Registration";
+}
+<style>
+    .lblRed{
+        border-color: red;
+    }
+</style>
+<div class="text-center">
+    <h1 class="display-4">Employee Registration</h1>
+</div>
+<div>
+    <h5>Employee Registration Form.</h5>
+    <div class="row">        
+        <div id="field_label" class="col-4 d-grid">
+            <lable class="form-lable mb-3">Code</lable>
+            <lable class="form-lable mb-3">Name</lable>
+            <lable class="form-lable mb-3">Phone</lable>
+            <lable class="form-lable mb-3">Gender</lable>
+            <lable class="form-lable mb-3">Email</lable>
+            <lable class="form-lable mb-3">Role</lable>
+            <lable class="form-lable mb-3">Address</lable>
+            <lable class="form-lable mb-3">DOB</lable>
+            <lable class="form-lable mb-3">Salary</lable>
+        </div>
+        <div id="fields_Value" class="col-8 d-grid">
+            <input type="number" id="txtCode" placeholder="Please Enter Code" class="form-control w-50 mb-3" onkeydown="fnClearBorder(this.id)" />
+            <input type="text" id="txtName" placeholder="Please Enter Name" class="form-control w-50 mb-3" onkeydown="fnClearBorder(this.id)" />
+            <input type="text" id="txtPhone" placeholder="Please Enter Phone Number" class="form-control w-50 mb-3" onkeydown="fnClearBorder(this.id)" />
+            <Radio id="rdoGender" class="d-flex mb-3">
+                <option value="M"> Male</option>
+                <option value="F"> FeMale</option>
+            </Radio>
+            <input type="text" id="txtEmail" placeholder="Please Enter Email Id" class="form-control w-50 mb-3" onkeydown="fnClearBorder(this.id)" />
+            <select id="ddlRole" class="form-control w-50 mb-3" onchange="fnClearBorder(this.id)">
+            <option value="0">--Please Select Role --</option>
+            <option value="1">Admin</option>
+                <option value="2">Manager</option>
+                <option value="3">HR</option>
+            </select>
+            <textarea id="txtAddress" class="form-control w-50 mb-3" onkeydown="fnClearBorder(this.id)"></textarea>
+            <input type="date" id="txtDate" class="form-control w-50 mb-3" onchange="fnClearBorder(this.id)" />
+            <input type="text" id="txtSalary" class="form-control w-50 mb-3" onkeydown="fnClearBorder(this.id)" />
+        </div>      
+    </div>
+    <div id="btnSection">
+        <input type="button" name="Save" value="Save" id="btnSave" class="btn-success btn-primary" onclick="fnSave();" />
+    </div>
+</div>
+<script>
+    function fnSave(){
+        let isvalid = false;
+        if($('#txtCode').val() == null || $('#txtCode').val() == '' || $('#txtCode').val() == 0){
+           isvalid = true;
+           $('#txtCode').focus(); 
+           $('#txtCode').addClass('lblRed');
+           return isvalid;
+        }
+        else if(!isvalid && ($('#txtPhone').val() == null || $('#txtName').val() == ''))
+        {
+            isvalid = true;
+           $('#txtName').focus();
+           $('#txtName').addClass('lblRed');
+           return isvalid;
+        }
+       
+        else if(!isvalid && ($('#txtPhone').val() == null || $('#txtPhone').val() == ''))
+        {
+            isvalid = true;
+           $('#txtPhone').focus();
+           $('#txtPhone').addClass('lblRed');
+           return isvalid;
+        }
+
+        else if(!isvalid && ($('#txtEmail').val() == null || $('#txtEmail').val() == ''))
+        {
+            isvalid = true;
+           $('#txtEmail').focus();
+           $('#txtEmail').addClass('lblRed');
+           return isvalid;
+        }
+            
+        else if(!isvalid && ($('#ddlRole').val() == 0 ))
+        {
+            isvalid = true;
+           $('#ddlRole').focus();
+           $('#ddlRole').addClass('lblRed');
+           return isvalid;
+        }
+
+        else if(!isvalid && ($('#txtAddress').val() == null || $('#txtAddress').val() == ''))
+        {
+            isvalid = true;
+           $('#txtAddress').focus();
+           $('#txtAddress').addClass('lblRed');
+           return isvalid;
+        }
+
+        else if(!isvalid && ($('#txtDate').val() == null || $('#txtDate').val() == ''))
+        {
+            isvalid = true;
+           $('#txtDate').focus();
+           $('#txtDate').addClass('lblRed');
+           return isvalid;
+        }
+
+        else if(!isvalid && ($('#txtSalary').val() == null || $('#txtSalary').val() == ''))
+        {
+            isvalid = true;
+           $('#txtSalary').focus();
+           $('#txtSalary').addClass('lblRed');
+           return isvalid;
+        }
+
+        if(!isvalid)
+        {
+            $.ajax({
+                url: '/Home/SaveEmployeeRegistration',
+                method: "post",
+                data : {
+                    Code : $('#txtCode').val(),
+                    Name : $('#txtName').val(),
+                    Phone : $('#txtPhone').val(),
+                    Gender : 'M',
+                    Email : $('#txtEmail').val(),
+                    Role : $('#ddlRole').val() ,
+                    Address: $('#txtAddress').val(),
+                    DOB : $('#txtDate').val(),
+                    Salary : $('#txtSalary').val()
+                },                
+                success : function(res){
+                    if(res.isSuccess){
+                        alert('Save Successfully');
+                    }
+                }
+            })
+        
+        }
+        
+    }
+
+    function fnClearBorder(id){
+       if($('#'+ id).val() == null || $('#'+ id).val() == '' ||$('#'+ id).val() > 0){
+        $('#'+ id).removeClass('lblRed');
+       }
+       else{
+
+       }
+    }
+    
+    function fnClearBorderDate(id){
+       if($('#'+ id).val() == null || $('#'+ id).val() == '' ||$('#'+ id).val() > 0){
+        $('#'+ id).removeClass('lblRed');
+       }
+       else{
+
+       }
+    }
+
+</script>
